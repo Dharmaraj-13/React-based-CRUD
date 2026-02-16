@@ -5,30 +5,30 @@ export const userFormConfig: FormFieldConfig[] = [
         name: 'firstName',
         label: 'First Name',
         type: 'text',
-        placeholder: 'Enter first name',
+        placeholder: 'e.g. Alex',
         validation: {
-            required: 'First Name is required',
+            required: 'Please enter a first name',
         },
     },
     {
         name: 'lastName',
         label: 'Last Name',
         type: 'text',
-        placeholder: 'Enter last name',
+        placeholder: 'e.g. Riviera',
         validation: {
-            required: 'Last Name is required',
+            required: 'Please enter a last name',
         },
     },
     {
         name: 'email',
         label: 'Email Address',
         type: 'email',
-        placeholder: 'Enter email address',
+        placeholder: 'e.g. alex@company.com',
         validation: {
-            required: 'Email is required',
+            required: 'We need an email address to contact them',
             pattern: {
                 value: /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i,
-                message: 'Invalid email address',
+                message: 'That doesn\'t look like a valid email',
             },
         },
     },
@@ -36,16 +36,16 @@ export const userFormConfig: FormFieldConfig[] = [
         name: 'phone',
         label: 'Phone Number',
         type: 'tel',
-        placeholder: 'Enter phone number',
+        placeholder: 'e.g. 5550123456',
         validation: {
-            required: 'Phone number is required',
+            required: 'A phone number is required',
             pattern: {
                 value: /^[0-9]+$/,
-                message: 'Phone number must be numeric',
+                message: 'Numbers only, please',
             },
             minLength: {
                 value: 10,
-                message: 'Phone number must be at least 10 digits',
+                message: 'Should be at least 10 digits',
             },
         },
     },

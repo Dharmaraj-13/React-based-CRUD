@@ -16,7 +16,7 @@ interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
 const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
     ({ className, variant = 'primary', size = 'md', isLoading, children, disabled, ...props }, ref) => {
         const variants = {
-            primary: 'bg-blue-600 text-white hover:bg-blue-700',
+            primary: 'bg-[var(--color-primary)] text-white hover:bg-[var(--color-primary-hover)]',
             secondary: 'bg-gray-100 text-gray-900 hover:bg-gray-200 border border-gray-200',
             danger: 'bg-red-600 text-white hover:bg-red-700',
             ghost: 'bg-transparent hover:bg-gray-100 text-gray-700',

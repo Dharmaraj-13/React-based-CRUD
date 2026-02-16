@@ -60,37 +60,49 @@ function App() {
 
   return (
     <Layout>
-      <div className="mb-8 flex items-center justify-between">
-        <div>
-          <h2 className="text-3xl font-bold tracking-tight text-gray-900 dark:text-gray-50">Users</h2>
-          <p className="mt-2 text-gray-500 dark:text-gray-400">
-            Manage your users efficiently.
-          </p>
+      <div className="flex flex-col min-h-[80vh]">
+        <div className="mb-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <div>
+            <h2 className="text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white flex items-center gap-2">
+              <span className="text-[var(--color-primary)] dark:text-blue-400">
+                Team Members
+              </span>
+            </h2>
+            <p className="mt-2 text-gray-500 dark:text-gray-400">
+              Manage your team's access and details.
+            </p>
+          </div>
+          <Button onClick={handleCreateUser} size="lg" className="shadow-lg shadow-indigo-500/20 hover:shadow-indigo-500/30 transition-all">
+            <Plus className="mr-2 h-5 w-5" />
+            Add Member
+          </Button>
         </div>
-        <Button onClick={handleCreateUser} size="lg" className="shadow-lg shadow-blue-500/20">
-          <Plus className="mr-2 h-5 w-5" />
-          Add User
-        </Button>
+
+        {error && (
+          <div className="mb-6 rounded-xl bg-red-50 p-4 border border-red-200 text-red-700 dark:bg-red-900/10 dark:border-red-900/50 dark:text-red-400 animate-fade-in">
+            <p className="font-semibold">Unable to load members</p>
+            <p className="text-sm opacity-90">{error}</p>
+          </div>
+        )}
+
+        <div className="flex-grow">
+          <UserList
+            users={users}
+            isLoading={isLoading}
+            onEdit={handleEditUser}
+            onDelete={handleDeleteUser}
+          />
+        </div>
+
+        <footer className="mt-12 py-6 border-t border-slate-200 dark:border-slate-800 text-center text-sm text-slate-500 dark:text-slate-400">
+          <p>User Management System &copy; {new Date().getFullYear()}</p>
+        </footer>
       </div>
-
-      {error && (
-        <div className="mb-6 rounded-md bg-red-50 p-4 border border-red-200 text-red-700 dark:bg-red-900/20 dark:border-red-900 dark:text-red-400">
-          <p className="font-medium">Error loading users</p>
-          <p className="text-sm">{error}</p>
-        </div>
-      )}
-
-      <UserList
-        users={users}
-        isLoading={isLoading}
-        onEdit={handleEditUser}
-        onDelete={handleDeleteUser}
-      />
 
       <Modal
         isOpen={isModalOpen}
         onClose={closeModal}
-        title={editingUser ? 'Edit User' : 'Add New User'}
+        title={editingUser ? 'Edit Member' : 'Add New Member'}
       >
         <UserForm
           initialData={editingUser}

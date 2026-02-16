@@ -20,7 +20,7 @@ export const UserList: React.FC<UserListProps> = ({
     if (isLoading && users.length === 0) {
         return (
             <div className="flex justify-center p-8">
-                <div className="h-8 w-8 animate-spin rounded-full border-4 border-blue-600 border-t-transparent"></div>
+                <div className="h-8 w-8 animate-spin rounded-full border-4 border-[var(--color-primary)] border-t-transparent"></div>
             </div>
         );
     }
@@ -35,16 +35,20 @@ export const UserList: React.FC<UserListProps> = ({
 
     return (
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-            {users.map((user) => (
-                <Card key={user.id} className="overflow-hidden transition-shadow hover:shadow-md">
+            {users.map((user, index) => (
+                <Card
+                    key={user.id}
+                    className="overflow-hidden transition-all hover:shadow-lg hover:-translate-y-1 animate-fade-in"
+                    style={{ animationDelay: `${index * 50}ms` }}
+                >
                     <CardContent className="p-6">
                         <div className="flex items-start justify-between">
                             <div>
-                                <h3 className="font-semibold text-lg text-gray-900 dark:text-white">
+                                <h3 className="font-semibold text-lg text-slate-900 dark:text-white">
                                     {user.firstName} {user.lastName}
                                 </h3>
-                                <p className="text-sm text-gray-500 dark:text-gray-400">{user.email}</p>
-                                <p className="text-sm text-gray-500 dark:text-gray-400">{user.phone}</p>
+                                <p className="text-sm text-slate-500 dark:text-slate-400">{user.email}</p>
+                                <p className="text-sm text-slate-500 dark:text-slate-400">{user.phone}</p>
                             </div>
                         </div>
                         <div className="mt-4 flex justify-end gap-2">

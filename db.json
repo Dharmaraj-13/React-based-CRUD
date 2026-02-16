@@ -1,11 +1,25 @@
 {
   "users": [
     {
-      "id": "8262",
+      "id": "1",
+      "firstName": "Arjun",
+      "lastName": "Reddy",
+      "email": "arjunredy@design.co",
+      "phone": "9876543210"
+    },
+    {
+      "id": "2",
       "firstName": "Dharmaraj",
       "lastName": "A",
-      "email": "adsadsa@gmail.com",
-      "phone": "8475623100"
+      "email": "Dharmaraj01313@gmail.com",
+      "phone": "5550192834"
+    },
+    {
+      "id": "3",
+      "firstName": "Andrea",
+      "lastName": "Scott",
+      "email": "Ascott@yahoo.com",
+      "phone": "98976543210"
     }
   ]
 }

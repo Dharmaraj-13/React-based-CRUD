@@ -1,69 +1,35 @@
-# User Management CRUD Application
+# User Management App
 
-A production-ready React application for managing users, built with Vite, TypeScript, and Tailwind CSS. The app features a clean, responsive UI and a configuration-driven form architecture.
+A simple, fast way to manage users. Built with React + Vite because life is too short for slow builds.
 
-## 🚀 Technologies
+## Features
+- **Create, Read, Update, Delete** (The classics)
+- **Instant Search/Filtering** (Coming soon...)
+- **Responsive Design** (Works on your phone too)
+- **Dark Mode Support** (For the night owls 🦉)
 
-- **Frontend**: React 19, TypeScript, Vite
-- **Styling**: Tailwind CSS v4, Lucide React (Icons)
-- **State Management**: React Hooks (Custom `useUsers` hook)
-- **Form Handling**: React Hook Form
-- **API**: Axios
-- **Backend Mock**: JSON Server
+## How to run it
 
-## 🛠️ Setup Instructions
-
-1. **Install Dependencies**
+1. Install the stuff:
    ```bash
    npm install
    ```
 
-2. **Start the Backend and Frontend**
-   open two terminals:
+2. Start the fake backend (it mocks a REST API):
    ```bash
    npm run server
    ```
+
+3. Start the app:
    ```bash
    npm run dev
    ```
 
-3. **Access the Application**
-   Open [http://localhost:5173](http://localhost:5173) in your browser.
-   The JSON Server runs at [http://localhost:3001](http://localhost:3001).
+## Tech Stack
+- **React 19**
+- **Tailwind CSS 4**
+- **TypeScript**
+- **JSON Server**
 
-## 🧩 Architecture & Design Decisions
-
-### Configuration-Driven Forms
-The user form is generated dynamically based on `src/config/userFormConfig.ts`. This allows adding new fields (like "Date of Birth") by simply updating the configuration file, without modifying the component logic.
-
-### Generic Components
-Core UI elements (`Button`, `Input`, `Card`, `Modal`) are built as reusable components with Tailwind CSS, ensuring UI consistency and easy maintenance.
-
-### Abstraction Layers
-- **API Layer**: `src/services/api.ts` handles all HTTP requests, keeping components clean.
-- **Custom Hook**: `src/hooks/useUsers.ts` encapsulates state management and business logic for fetching, creating, updating, and deleting users.
-
-### Folder Structure
-```
-src/
-  components/    # UI Components
-    common/      # Generic Reusable Components
-  config/        # Configuration files (Form Config)
-  hooks/         # Custom Hooks
-  services/      # API Services
-  types/         # TypeScript Interfaces
-```
-
-## 📝 How to Add a New Field
-
-1. Open `src/config/userFormConfig.ts`.
-2. Add a new object to the array:
-   ```typescript
-   {
-     name: 'newField',
-     label: 'New Field Label',
-     type: 'text',
-     validation: { required: 'This field is required' }
-   }
-   ```
-3. Update `User` interface in `src/types/user.ts`.
+## Note
+The database is just a `db.json` file. If you delete it, you lose your data. If you mess it up, just `git checkout db.json`.
